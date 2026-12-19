@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5f1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Diario del Bebé">
+  <title>Diario del Bebé</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- Pantallas de acceso (bienvenida) -->
+  <div id="gate"></div>
+
+  <!-- Aplicación -->
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="child-btn" id="child-btn" aria-label="Cambiar de niño">
+          <div class="avatar" id="child-avatar">👶</div>
+          <div style="min-width:0">
+            <div class="child-name" id="child-name">Diario del Bebé</div>
+            <div class="child-age" id="child-age"></div>
+          </div>
+        </button>
+        <nav class="topnav" aria-label="Secciones">
+          <button data-view="dia" class="on">☀️ Apuntar y El día</button>
+          <button data-view="graficas">📊 Gráficas</button>
+          <button data-view="salud">🩺 Salud</button>
+          <button data-view="leche">🥛 Leche</button>
+          <button data-view="permisos">🗓️ Permisos</button>
+          <button data-view="regalos">🎁 Regalos</button>
+        </nav>
+        <button class="sync-pill" id="sync-pill" aria-label="Tus datos"><span class="dot" id="sync-dot"></span><span id="sync-text">…</span></button>
+        <button class="icon-btn" id="settings-btn" aria-label="Ajustes">⚙️</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="view active" id="view-registro"></section>
+      <section class="view" id="view-dia"></section>
+      <section class="view" id="view-graficas"></section>
+      <section class="view" id="view-salud"></section>
+      <section class="view" id="view-leche"></section>
+      <section class="view" id="view-permisos"></section>
+      <section class="view" id="view-regalos"></section>
+    </main>
+
+    <nav class="bottomnav">
+      <button data-view="registro" class="on"><span>📝</span>Apuntar</button>
+      <button data-view="dia"><span>☀️</span>El día</button>
+      <button data-view="graficas"><span>📊</span>Gráficas</button>
+      <button data-view="salud"><span>🩺</span>Salud</button>
+      <button id="nav-more"><span>☰</span>Más</button>
+    </nav>
+  </div>
+
+  <!-- Hoja inferior reutilizable para formularios -->
+  <div class="sheet" id="sheet">
+    <div class="sheet-backdrop"></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true">
+      <div class="sheet-grip"></div>
+      <div class="sheet-body"></div>
+    </div>
+  </div>
+  <div id="toasts"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/who-data.js"></script>
+  <script src="js/control.js"></script>
+  <script src="js/leche.js"></script>
+  <script src="js/salud.js"></script>
+  <script src="js/sueno.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/permisos.js"></script>
+  <script src="js/regalos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
